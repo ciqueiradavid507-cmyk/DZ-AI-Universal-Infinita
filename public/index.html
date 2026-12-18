@@ -5,7 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090d">
 <title>DZ AI UNIVERSAL INFINITA</title>
-<style>
+.topics-section {
+  padding: 25px 15px;
+  color: white;
+}
+
+.topics-section h2 {
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.topic-card {
+  background: #171923;
+  border: 1px solid #30364a;
+  border-radius: 14px;
+  padding: 18px 12px;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.topic-card:hover {
+  border-color: #7c5cff;
+  transform: translateY(-2px);
+}
+
+.topic-card strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.topic-card span {
+  color: #aaa;
+  font-size: 12px;
+}
+
+@media (max-width: 400px) {
+  .topics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+ <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#09090d;color:#fff;min-height:100vh}
 header{padding:20px;border-bottom:1px solid #29232b;display:flex;align-items:center;gap:12px}
@@ -29,7 +75,50 @@ button:disabled{opacity:.5}
 footer{text-align:center;color:#777;font-size:12px;padding:25px}
 </style>
 </head>
-<body>
+<section class="topics-section">
+  <h2>Explore os recursos da DZ AI</h2>
+
+  <div class="topics-grid">
+    <button class="topic-card" onclick="selectTopic('Inteligência Artificial')">
+      <strong>🤖 Inteligência Artificial</strong>
+      <span>Assistência inteligente</span>
+    </button>
+
+    <button class="topic-card" onclick="selectTopic('Tecnologia')">
+      <strong>💻 Tecnologia</strong>
+      <span>Inovação e soluções digitais</span>
+    </button>
+
+    <button class="topic-card" onclick="selectTopic('Assistente Virtual')">
+      <strong>✨ Assistente Virtual</strong>
+      <span>Ajuda para o dia a dia</span>
+    </button>
+
+    <button class="topic-card" onclick="selectTopic('Desenvolvimento Web')">
+      <strong>🌐 Desenvolvimento Web</strong>
+      <span>Criação e análise de sites</span>
+    </button>
+
+    <button class="topic-card" onclick="selectTopic('Produtividade')">
+      <strong>⚡ Produtividade</strong>
+      <span>Organização de tarefas</span>
+    </button>
+
+    <button class="topic-card" onclick="selectTopic('Criatividade')">
+      <strong>🎨 Criatividade</strong>
+      <span>Ideias, textos e projetos</span>
+    </button>
+  </div>
+</section>
+
+<script>
+function selectTopic(topic) {
+  const input = document.getElementById("message");
+  input.value = "Quero ajuda com: " + topic;
+  input.focus();
+}
+</script>
+ <body>
 <header>
 <div class="logo">DZ</div>
 <div>
