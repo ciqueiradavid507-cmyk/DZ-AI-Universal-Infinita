@@ -102,8 +102,8 @@ async function sendMessage(){
  send.textContent="Enviar";
  messages.scrollTop=messages.scrollHeight;
 }
-
-send.addEventListener("click",sendMessage);
+ send.addEventListener("click",sendMessage);
+ console.log("DZ AI: botão conectado!");
 input.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&!e.shiftKey){
   e.preventDefault();
