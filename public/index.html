@@ -257,7 +257,7 @@ function selectTopic(topic){
   input.value = "Quero ajuda com: " + topic;
   input.focus();
 }
-
+window.selectTopic = selectTopic;
 function addMessage(text,type){
   const div = document.createElement("div");
   div.className = "msg " + type;
