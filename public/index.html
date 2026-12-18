@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>DZ AI UNIVERSAL INFINITA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#09090d;color:#fff;min-height:100vh}
+header{padding:20px;border-bottom:1px solid #29232b;display:flex;align-items:center;gap:12px}
+.logo{background:linear-gradient(135deg,#ff263d,#a40020);padding:12px;border-radius:13px;font-weight:bold}
+header h1{font-size:18px}
+header small{color:#aaa}
+main{max-width:850px;margin:auto;padding:25px 16px}
+.hero{text-align:center;padding:35px 10px}
+.hero h2{font-size:30px;color:#ff4055;margin-bottom:12px}
+.hero p{color:#aaa;line-height:1.6}
+.status{display:inline-block;margin-top:15px;padding:8px 13px;border:1px solid #34303a;border-radius:30px;color:#7dffad;font-size:12px}
+.chat{background:#141319;border:1px solid #302934;border-radius:18px;padding:15px}
+#messages{height:390px;overflow-y:auto;padding:8px}
+.msg{padding:13px;margin:10px 0;border-radius:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#481421;margin-left:35px}
+.bot{background:#24222b;margin-right:35px}
+.controls{display:flex;gap:9px;margin-top:12px}
+textarea{flex:1;resize:none;min-height:52px;max-height:130px;background:#09090d;color:white;border:1px solid #39323d;border-radius:12px;padding:14px;font:inherit}
+button{background:#e92340;color:white;border:0;border-radius:12px;padding:0 20px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DZ</div>
+<div>
+<h1>DZ AI UNIVERSAL INFINITA</h1>
+<small>Assistente inteligente universal</small>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<h2>O futuro começa aqui.</h2>
+<p>Converse com sua assistente de inteligência artificial. Faça perguntas, desenvolva ideias e explore possibilidades.</p>
+<div class="status">● INTERFACE ONLINE</div>
+</section>
+
+<section class="chat">
+<div id="messages">
+<div class="msg bot">Olá! Eu sou a DZ AI UNIVERSAL INFINITA. Como posso ajudar você hoje?</div>
+</div>
+<div class="controls">
+<textarea id="message" placeholder="Digite sua mensagem..." rows="1"></textarea>
+<button id="send">Enviar</button>
+</div>
+</section>
+</main>
+
+<footer>DZ AI UNIVERSAL INFINITA · Tecnologia e inovação</footer>
+
+<script>
+const messages=document.getElementById("messages");
+const input=document.getElementById("message");
+const send=document.getElementById("send");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+async function sendMessage(){
+ const message=input.value.trim();
+ if(!message)return;
+
+ addMessage(message,"user");
+ input.value="";
+ send.disabled=true;
+ send.textContent="...";
+
+ const loading=document.createElement("div");
+ loading.className="msg bot";
+ loading.textContent="A DZ AI está pensando...";
+ messages.appendChild(loading);
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+
+  const data=await response.json();
+  loading.textContent=data.reply||data.error||"Não foi possível responder.";
+ }catch(error){
+  loading.textContent="Não foi possível conectar ao servidor. Verifique a implantação.";
+ }
+
+ send.disabled=false;
+ send.textContent="Enviar";
+ messages.scrollTop=messages.scrollHeight;
+}
+
+send.addEventListener("click",sendMessage);
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+});
+</script>
+</body>
+</html>
